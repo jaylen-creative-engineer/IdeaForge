@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- ==========================================
+         META WEARABLES DEVICE ACCESS TOOLKIT CONFIG
+         See: https://wearables.developer.meta.com/docs/build-integration-ios/
+    ========================================== -->
+
+    <!-- Custom URL scheme for Meta AI callbacks -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLName</key>
+            <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>ideaforge</string>
+            </array>
+        </dict>
+    </array>
+
+    <!-- Wearables Device Access Toolkit Configuration -->
+    <key>MWDAT</key>
+    <dict>
+        <!-- URL scheme for Meta AI to call back into this app -->
+        <key>AppLinkURLScheme</key>
+        <string>ideaforge://</string>
+
+        <!-- Set these from your Wearables Developer Center project -->
+        <key>MetaAppID</key>
+        <string>$(META_APP_ID)</string>
+
+        <key>ClientToken</key>
+        <string>$(CLIENT_TOKEN)</string>
+
+        <!-- Your Apple Developer Team ID (Xcode fills this automatically) -->
+        <key>TeamID</key>
+        <string>$(DEVELOPMENT_TEAM)</string>
+    </dict>
+
+    <!-- External Accessory protocol for Meta Wearables -->
+    <key>UISupportedExternalAccessoryProtocols</key>
+    <array>
+        <string>com.meta.ar.wearable</string>
+    </array>
+
+    <!-- Background modes for Bluetooth and external accessories -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>bluetooth-peripheral</string>
+        <string>external-accessory</string>
+    </array>
+
+    <!-- ==========================================
+         PERMISSIONS
+    ========================================== -->
+
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>IdeaForge connects to your Meta Ray-Ban glasses via Bluetooth to capture voice ideas.</string>
+
+    <key>NSMicrophoneUsageDescription</key>
+    <string>IdeaForge uses the microphone to capture your voice ideas — either from your glasses or phone.</string>
+
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>IdeaForge uses speech recognition to transcribe your voice ideas in real time.</string>
+
+    <key>NSCameraUsageDescription</key>
+    <string>Camera permission is required by the Meta SDK for device registration.</string>
+
+    <!-- ==========================================
+         ANALYTICS OPT-OUT (optional, recommended)
+    ========================================== -->
+    <!--
+    <key>MWDAT</key>
+    <dict>
+        <key>Analytics</key>
+        <dict>
+            <key>OptOut</key>
+            <true/>
+        </dict>
+    </dict>
+    -->
+</dict>
+</plist>
